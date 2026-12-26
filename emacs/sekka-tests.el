@@ -655,6 +655,12 @@
          (words (sekka-test--words result)))
     (should (member "勝った" words))))
 
+(ert-deftest sekka-test-henkan-okuri-ari-sokuon-in-stem ()
+  :tags '(henkan jisyo)
+  (sekka-test--ensure-jisyo)
+  (should (member "熱する" (sekka-test--words (sekka-henkan--okuri-ari "nesSuru" 0 :normal))))
+  (should (member "達した" (sekka-test--words (sekka-henkan--okuri-ari "tasSita" 0 :normal)))))
+
 (ert-deftest sekka-test-henkan-okuri-ari-watashi-ha ()
   :tags '(henkan jisyo)
   (sekka-test--ensure-jisyo)

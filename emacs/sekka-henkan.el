@@ -205,7 +205,14 @@ KEYWORD は例えば \"okonaU\" (大文字が送り仮名の開始を示す)."
              ;; 送り仮名のローマ字 (全体)
              (okuri-roman (sekka-downcase (concat okuri-start okuri-rest)))
              ;; stemをひらがなに変換
-             (stem-hira-list (sekka-roman->hiragana stem-roman roman-method))
+             (stem-hira-list
+              (or (sekka-roman->hiragana stem-roman roman-method)
+                  ;; 重ねた子音の2つ目が大文字のとき、促音は語幹に含める
+                  ;; (例: "nesSuru" → 辞書キー "ねっs" → 熱する)
+                  (when (string-suffix-p okuri-consonant stem-roman)
+                    (mapcar (lambda (hira) (concat hira "っ"))
+                            (sekka-roman->hiragana (substring stem-roman 0 -1)
+                                                   roman-method)))))
              ;; 送り仮名をひらがなに
              (okuri-hira-list (sekka-roman->hiragana okuri-roman roman-method))
              (okuri-hira-list (if okuri-hira-list okuri-hira-list '("")))
